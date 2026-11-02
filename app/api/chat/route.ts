@@ -18,9 +18,31 @@ type GeminiResponse = {
   };
 };
 
+type OpenAIResponse = {
+  choices?: Array<{
+    message?: {
+      content?: string | null;
+    };
+  }>;
+  error?: {
+    message?: string;
+  };
+};
+
+type ChatProvider = "gemini" | "openai";
+
+// AI_PROVIDER=openai switches to OpenAI (needs OPENAI_API_KEY); Gemini is the default.
+const PROVIDER: ChatProvider =
+  process.env.AI_PROVIDER?.trim().toLowerCase() === "openai"
+    ? "openai"
+    : "gemini";
 const GEMINI_MODEL = process.env.GEMINI_MODEL ?? "gemini-3.5-flash";
-const MAX_MESSAGE_LENGTH = 1200;
-const MAX_HISTORY_MESSAGES = 12;
+const OPENAI_MODEL = process.env.OPENAI_MODEL ?? "gpt-4o-mini";
+// Long package proposals and long chats need room; earlier limits truncated replies.
+const MAX_MESSAGE_LENGTH = 6000;
+const MAX_HISTORY_MESSAGES = 30;
+const MAX_OUTPUT_TOKENS = 2048;
+const MAX_OUTPUT_TOKENS_CUSTOM_PACKAGE = 4096;
 
 const systemInstruction = `
 You are Pure Path Assist, the website chat assistant for the Pure Path Hajj and Umrah travel project.
@@ -40,6 +62,7 @@ Project context:
 
 Tone:
 - Be warm, concise, practical, and clear.
+- Format replies simply: short paragraphs, **bold** for labels, and "- " bullets or numbered lists. Do not use # headings or --- dividers.
 - Ask one focused follow-up question when it helps move a booking or planning conversation forward.
 `.trim();
 
@@ -74,12 +97,8 @@ function sanitizeMessages(value: unknown) {
     .filter(isClientChatMessage)
     .slice(-MAX_HISTORY_MESSAGES)
     .map((message) => ({
-      role: message.role === "assistant" ? "model" : "user",
-      parts: [
-        {
-          text: message.content.trim().slice(0, MAX_MESSAGE_LENGTH),
-        },
-      ],
+      role: message.role,
+      text: message.content.trim().slice(0, MAX_MESSAGE_LENGTH),
     }));
 
   const hasUserMessage = messages.some((message) => message.role === "user");
@@ -96,28 +115,124 @@ function getGeminiReply(data: GeminiResponse) {
   );
 }
 
+type ProviderResult =
+  | { ok: true; reply: string }
+  | { ok: false; message: string; status: number };
+
+async function askGemini(
+  apiKey: string,
+  instruction: string,
+  messages: { role: "user" | "assistant"; text: string }[],
+  maxOutputTokens: number,
+): Promise<ProviderResult> {
+  const response = await fetch(
+    `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-goog-api-key": apiKey,
+      },
+      body: JSON.stringify({
+        system_instruction: { parts: [{ text: instruction }] },
+        contents: messages.map((message) => ({
+          role: message.role === "assistant" ? "model" : "user",
+          parts: [{ text: message.text }],
+        })),
+        generationConfig: { maxOutputTokens },
+      }),
+    },
+  );
+
+  const data = (await response.json()) as GeminiResponse;
+
+  if (!response.ok) {
+    return {
+      ok: false,
+      message:
+        data.error?.message ?? "Gemini could not process the chat request.",
+      status: response.status,
+    };
+  }
+
+  const reply = getGeminiReply(data);
+
+  return reply
+    ? { ok: true, reply }
+    : { ok: false, message: "Gemini returned an empty reply.", status: 502 };
+}
+
+async function askOpenAI(
+  apiKey: string,
+  instruction: string,
+  messages: { role: "user" | "assistant"; text: string }[],
+  maxOutputTokens: number,
+): Promise<ProviderResult> {
+  const response = await fetch("https://api.openai.com/v1/chat/completions", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${apiKey}`,
+    },
+    body: JSON.stringify({
+      model: OPENAI_MODEL,
+      max_completion_tokens: maxOutputTokens,
+      messages: [
+        { role: "system", content: instruction },
+        ...messages.map((message) => ({
+          role: message.role,
+          content: message.text,
+        })),
+      ],
+    }),
+  });
+
+  const data = (await response.json()) as OpenAIResponse;
+
+  if (!response.ok) {
+    return {
+      ok: false,
+      message:
+        data.error?.message ?? "OpenAI could not process the chat request.",
+      status: response.status,
+    };
+  }
+
+  const reply = data.choices?.[0]?.message?.content?.trim() ?? "";
+
+  return reply
+    ? { ok: true, reply }
+    : { ok: false, message: "OpenAI returned an empty reply.", status: 502 };
+}
+
 export async function POST(request: Request) {
   try {
-    const apiKey = process.env.API_Key;
+    const apiKey =
+      PROVIDER === "openai"
+        ? process.env.OPENAI_API_KEY
+        : (process.env.GEMINI_API_KEY ?? process.env.API_Key);
 
     if (!apiKey) {
       return Response.json(
         {
           success: false,
-          message: "GEMINI_API_KEY is not configured on the server.",
+          message:
+            PROVIDER === "openai"
+              ? "OPENAI_API_KEY is not configured on the server."
+              : "GEMINI_API_KEY is not configured on the server.",
         },
         { status: 500 },
       );
     }
 
     const body = (await request.json()) as Record<string, unknown>;
-    const contents = sanitizeMessages(body.messages);
-    const instruction =
-      body.mode === "custom-package"
-        ? `${systemInstruction}\n\n${customPackageInstruction}`
-        : systemInstruction;
+    const messages = sanitizeMessages(body.messages);
+    const isCustomPackage = body.mode === "custom-package";
+    const instruction = isCustomPackage
+      ? `${systemInstruction}\n\n${customPackageInstruction}`
+      : systemInstruction;
 
-    if (!contents) {
+    if (!messages) {
       return Response.json(
         {
           success: false,
@@ -127,54 +242,22 @@ export async function POST(request: Request) {
       );
     }
 
-    const geminiResponse = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-goog-api-key": apiKey,
-        },
-        body: JSON.stringify({
-          system_instruction: {
-            parts: [{ text: instruction }],
-          },
-          contents,
-          generationConfig: {
-            maxOutputTokens: body.mode === "custom-package" ? 1500 : 700,
-          },
-        }),
-      },
-    );
+    const maxOutputTokens = isCustomPackage
+      ? MAX_OUTPUT_TOKENS_CUSTOM_PACKAGE
+      : MAX_OUTPUT_TOKENS;
+    const ask = PROVIDER === "openai" ? askOpenAI : askGemini;
+    const result = await ask(apiKey, instruction, messages, maxOutputTokens);
 
-    const data = (await geminiResponse.json()) as GeminiResponse;
-
-    if (!geminiResponse.ok) {
+    if (!result.ok) {
       return Response.json(
-        {
-          success: false,
-          message:
-            data.error?.message ?? "Gemini could not process the chat request.",
-        },
-        { status: geminiResponse.status },
-      );
-    }
-
-    const reply = getGeminiReply(data);
-
-    if (!reply) {
-      return Response.json(
-        {
-          success: false,
-          message: "Gemini returned an empty reply.",
-        },
-        { status: 502 },
+        { success: false, message: result.message },
+        { status: result.status },
       );
     }
 
     return Response.json({
       success: true,
-      reply,
+      reply: result.reply,
     });
   } catch (error) {
     console.error(error);
