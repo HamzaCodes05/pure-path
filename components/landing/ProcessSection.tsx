@@ -9,6 +9,7 @@ type ProcessStep = {
   title: string;
   description: string;
   icon: ProcessIconType;
+  link?: string;
 };
 
 const steps: ProcessStep[] = [
@@ -18,6 +19,7 @@ const steps: ProcessStep[] = [
     description:
       "Choose the right Umrah or Hajj package with clear pricing and guidance.",
     icon: "document",
+    link: "/packages",
   },
   {
     id: "documents",
@@ -25,6 +27,7 @@ const steps: ProcessStep[] = [
     description:
       "We help you complete all requirements for visas, records, and travel approvals.",
     icon: "folder",
+    link: "/documents",
   },
   {
     id: "journey",
@@ -32,6 +35,7 @@ const steps: ProcessStep[] = [
     description:
       "Travel with your group and enjoy full support, guidance, and comfortable arrangements from start to finish.",
     icon: "plane",
+    link: "/journey",
   },
 ];
 
@@ -85,9 +89,9 @@ function ProcessStepCard({ step }: { step: ProcessStep }) {
   const className =
     "block w-full rounded-2xl border border-gray-200 bg-white p-8 text-center shadow-sm transition-all hover:-translate-y-1 hover:border-[#d89c34] hover:shadow-md focus:outline-none focus:ring-4 focus:ring-[#075f42]/20";
 
-  if (step.id === "documents") {
+  if (step.link) {
     return (
-      <Link href="/documents" className={className}>
+      <Link href={step.link} className={className}>
         {cardContent}
       </Link>
     );
