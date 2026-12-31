@@ -29,6 +29,8 @@ const promptChips = [
   "Documents for Umrah",
   "Hajj package help",
   "Hotels near Haram",
+  "Resturants near Haram",
+  "Apartments near Haram",
 ];
 
 function createId() {

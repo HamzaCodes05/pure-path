@@ -11,6 +11,12 @@ type RitualPlace = {
   guidance: string;
 };
 
+type Ritualguidence = {
+  name: string;
+  description: string;
+  guidance: string;
+};
+
 const makkahPlaces: RitualPlace[] = [
   {
     name: "Masjid al-Haram and the Kaaba",
@@ -113,6 +119,70 @@ const madinahPlaces: RitualPlace[] = [
   },
 ];
 
+const Ehram: Ritualguidence[] = [
+  {
+    name: "Dua while performing ghusl before Ihram",
+    description:
+      "بِسْمِ اللّٰهِ وَ بِاللّٰهِاَللّٰهُمَّ اجْعَلْهُ لِيْ نُوْرًا وَ طَهُوْرًا وَ حِرْزًا وَ اَمْنًامِنْ كُلِّ خَوْفٍ وَ شِفَآءً مِنْ كُلِّ دَآءٍ وَ سُقْمٍاَللّٰهُمَّ طَهِّرْنِيْ وَ طَهِّرْ لِيْ قَلْبِيْ وَ اشْرَحْ لِيْ صَدْرِيْوَ اَجْرِ عَلٰى لِسَانِيْ مَحَبَّتَكَ وَ مِدْحَتَكَوَ الثَّنَآء عَلَيْكَ فَاِنَّهٗ لاَ قُوَّةً لِيْ اِلاَّ بِكَوَ قَدْ عَلِمْتُ أَنَّ قِوَامَ دِيْنِيْ التَّسْلِيْمُ لِاَمْرِكَوَ الْاِتِّبَاعُ لِسُنَّةِ نَبِيِّكَ صَلَوَاتُكَ عَلَيْهِ وَ آلِهٖ",
+    guidance:
+      "I commence by the name of Allah and seek help from Him.O Allah render this ghusl an illumination for me and that it may purify me, protect me from all fears and be a cure for all ills. O Allah! Purify me and my heart, broaden my chest and that my tongue may utter words of love, adoration and praise for You as there is no strength for me but You and I know that my religion is submission to You",
+  },
+  {
+    name: "Dua before Ihram",
+    description:
+      "اَللّٰهُمَّ اِنِّي اَسْأَلُكَ اَنْ تَجْعَلَنِي مِمَّنْ اسْتَجَابَ لَكَ وَ آمَنَ بِوَعْدِكَ وَاتَّبَعَ اَمْرَكَ فَاِنِّيْ عَبْدُكَ وَ فِي قَبْضَتِكَ لاَ اُوْقىٰ اِلاَّ مَا وَقَيْتَ وَ لاَ آخُذُ اِلاَّ مَا اَعْطَيْتَ وَ قَدْ ذَكَرْتَ الحَجَّ فَاَسْئَلُكَ اَنْ تَعْزِمَ لِيْ عَلَيْهِ عَلىٰ كِتَابِكَ وَ سُنَّةِ نَبِيِّكَ صَلَوَاتُكَ عَلَهْهِ وَ آلِهٖ وَ تُقَوِّيَنِيْ عَلىٰ مَا ضَعُفْتُ عَنْهُ وَ تُسَلِّمَ مِنِّيْ مَنَاسِكِي فِيْ يُسْرٍ مِنْكَ وَ عَافِيَةٍ وَاجْعَلْنِي مِنْ وَفْدِكَ الَّذِيْ رَضِيْتَ وَارْتَضَيْتَ وَ سَمَّيْتَ وَ كَتَبْتَ",
+    guidance:
+      "O Allah! Include me among those who have responded to Your call, have faith in Your promise and follow Your command, for I am Your slave. I am in Your confinement. I cannot be saved except by You, and cannot take except what You grant. You have reminded us of Hajj. I beseech You to make me firm upon Your Book and the practices of Your Prophet (S.A.W.). Grant me strength where I am weak, and enable me to perform my rituals with ease, health and well-being. Include me among those whose arrival pleases You, whom You are pleased with, whom You call by name and whose names You have recorded.",
+  },
+  {
+    name: "Ihram declaration",
+    description:
+      "اُحْرِمُ لَكَ شَعْرِي وَ بَشَرِيْ وَ لَحْمِيْ وَ دَمِيْ وَ عِظَامِيْ وَ مُخِّيْ وَ عَصَبِيْ مِنَ النِسَآءِ وَ الْثِّيَابِ وَ الطِّيْبِ اَبْتَغِيْ بِذَلٰكَ وَجْهَكَ وَ الدَّارَ الآخِرَةِ",
+    guidance:
+      "For Your sake, I place my hair, body, flesh, blood, bones, brain and nerves under the restrictions of Ihram. I abstain from relations with women, ordinary clothes and perfume, seeking Your pleasure and the Hereafter.",
+  },
+  {
+    name: "Dua while wearing Ihram",
+    description:
+      "وَ اُؤَدِّيْ فِيْهِ فَرْضِيْ وَ اَعْبُدُ فِيْهِ رَبِّيْوَ اَنْتَهِيْ فِيْهِ اِلٰى مَا اَمَرَنِيْاَلْحَمْدُ لِلهِ الَّذِيْ قَصَدْتُهٗ فَبَلَّغَنِيْوَ اَرِدْتُهٗ فَاَعَانَنِيْ وَ قَبِلَنِيْ وَ لَمْ يَقْطَعْ بِيْوَ كَهْفِيْ وَ حِرْزِيْ وَ ظَهْرِيْ وَ مَلاَذِيْ وَ رَجَآئِيْوَ مَنْجَايَ وَ ذُخْرِيْ وَ عُدَّتِيْ فِيْ شِدَّتِيْ وَ رَخَآئِيْ",
+    guidance:
+      "All praise to Allah who has graced me with clothes to cover my body,and reach where He has commanded me. All praise be to Allah who, when I directed my course towards Him, reached me. When I directed my intentions towards Him, assisted me, drew me closer and did not shatter me; when I sought His pleasure, granted me peace. He is my fort, refuge, protector, support, hope, salvation, saviour and my provider in times of hardship and comfort.",
+  },
+  
+  // {
+  //   name: "Dua for completing Hajj and Umrah",
+  //   description:
+  //     "اَللّٰهُمَّ اِنِّيْ خَرَجْتُ مِنْ شُقَّةٍ بَعِيْدَةٍ وَ اَنْفَقْتُ مَالِيْ اِبْتِغَآءَ مَرْضَاتِكَ اَللّٰهُمَّ فَتَمِّمْ لِيْ حَجَّتِيْ وَ عُمْرَتِيْ",
+  //   guidance:
+  //     "O Allah! I have travelled from far and have spent my wealth to attain Your pleasure. O Allah! Complete my Hajj and Umrah for me.",
+  // },
+  {
+    name: "Talbiyah",
+    description:
+      "لَبَّيْكَ اللَّهُمَّ لَبَّيْك، لَبَّيْكَ لاَ شَرِيْكَ لَكَ لَبَّيْك، إِنَّ الْحَمْدَ وَ النِّعْمَةَ لَكَ وَ الْمُلْكُ لاَ شَرِيْكَ لَكَ لَبَّيْكَ",
+    guidance:
+      "Here I am, O Allah, here I am. Here I am; You have no partner, here I am. Indeed, all praise and blessings belong to You, and sovereignty is Yours. You have no partner. Here I am.",
+  },
+   {
+    name: "Intention for Umrat-ut-Tamattu'",
+    description:
+      "اَللّٰهُمَّ اِنِّيْ اُرِيْدُ التَّمَتُّعَ بِالْعُمْرَةِ اِلٰى الحَجِّ عَلٰى كِتَابِكَ وَ سُنَّةِ نَبِيِّكَ صَلَوَاتُكَ عَلَيْهِ وَ آلِهٖ فَاِنْ عَرَضَ لِي عَارِضٌ يَحْبِسُنِيْ فَحَلَّنِيْ حَيْثُ حَبَسْتَنِيْ بِقَدَرِكَ الَّذِيْ قَدَّرْتَ عَلَيَّ اَللّٰهُمَّ اِنْ لَمْ تَكُنْ حَجَّةً فَعُمْرَةً",
+    guidance:
+      "O Allah! I intend to perform Umrat-ut-Tamattu' for Hajj, in accordance with Your Book and the practice of Your Prophet (S.A.W.). If any impediment comes in my way, then release me from Ihram wherever You prevent me from continuing, according to Your decree. O Allah! If I cannot complete Hajj, then let it at least be Umrah.",
+  },
+  
+  // {
+  //   name: "Additional Talbiyah (70 times)",
+  //   description: 
+  //   "لَبَّيْكَ ذَ الْمَعَارِجِ لَبَّيْكَ، لَبَّيْكَ دَاعِيًا اِلٰى دَارِ السَّلاَمِ لَبَّيْكَ، لَبَّيْكَ غَفَّارَ الذُّنُوْبِ لَبَّيْكَ، لَبَّيْكَ اَهْلَ التَّلْبِيَةِ لَبَّيْكَ، لَبَّيْكَ ذَا الْجَلاَلِ وَ الْاِكْرَامِ لَبَّيْكَ، لَبَّيْكَ تُبْدِءُ وَ الْمُعَادُ اِلَيْكَ لَبَّيْكَ، لَبَّيْكَ تَسْتَغْنِيْ وَ يُفْتَقَرُ اِلَيْكَ لَبَّيْكَ، لَبَّيْكَ مَرْهُوْبًا وَ مَرْغُوْبًا اِلَيْكَ لَبَّيْكَ، لَبَّيْكَ اِلٰهَ الْحَقِّ لَبَّيْكَ، لَبَّيْكَ ذَا النَّعْمَآءِ وَ الْفَضْلِ الْحَسَنِ الْجَمِيْلِ لَبَّيْكَ، لَبَّيْكَ كَشَّافَ الْكُرَبِ الْعِظَامِ لَبَّيْكَ، لَبَّيْكَ عَبْدُكَ وَ ابْنُ عَبْدَيْكَ لَبَّيْكَ، لَبَّيْكَ يَا كَرِيْمُ لَبَّيْكَ",
+  //   guidance:
+  //   "I am present, O Most High, I am present. I am present, O You who call towards the Abode of Peace, I am present. I am present, O Forgiver of sins, I am present. I am present, O One worthy of receiving the Talbiyah, I am present. I am present, O Possessor of Majesty and Honour, I am present. I am present, O You who originate creation and to whom all shall return, I am present. I am present, O You who are Self-Sufficient and to whom all turn in need, I am present. I am present, O You who are feared and desired, I am present. I am present, O True God, I am present. I am present, O Possessor of blessings, grace, goodness and beauty, I am present. I am present, O Remover of great calamities, I am present. I am present, Your servant and the son of Your two servants, I am present. I am present, O Most Generous, I am present."
+  // }
+];
+
+
+
+
 export const metadata: Metadata = {
   title: "Ritual Guidance | Pure Path",
   description:
@@ -123,19 +193,26 @@ export default function RitualGuidancePage() {
   return (
     <main className="min-h-screen bg-[#fbfbfa] text-[#17211f]">
       <RitualHero />
-      <OverviewSection />
+      {/* <OverviewSection /> */}
       <PlacesSection
         eyebrow="Makkah"
-        title="Ritual places around Makkah"
+        title="Ritual places in Makkah"
         description="These are the key places where pilgrims complete the core rites of Umrah and Hajj, with practical group guidance at each step."
         places={makkahPlaces}
       />
       <PlacesSection
         eyebrow="Madinah"
-        title="Sacred visits in Madinah"
+        title="Ritual places in Madinah"
         description="Madinah visits are arranged with reverence, clear timing, and calm movement so pilgrims can focus on prayer and reflection."
         places={madinahPlaces}
         alternate
+      />
+
+      <PlacesSection
+        eyebrow="Ehram"
+        title="Dua's during Ehram Preperations"
+        description="These are Dua's which a pilgrim recite during Ehram's preperations."
+        places={Ehram}
       />
     </main>
   );
@@ -162,7 +239,9 @@ function RitualHero() {
           Ritual Guidance
         </p>
         <h1 className="mt-4 font-serif text-5xl leading-tight text-[#202020] sm:text-6xl">
-          Ritual Places in Makkah and Madinah
+          Ritual Places and Dua's <br></br>
+          to make your Journey <br></br>
+          easy and Peaceful<br></br>
         </h1>
         <p className="mt-5 max-w-3xl text-base leading-7 text-[#40505a] sm:text-lg">
           A clear guide to the sacred places pilgrims visit, with practical
@@ -173,51 +252,51 @@ function RitualHero() {
   );
 }
 
-function OverviewSection() {
-  return (
-    <section className="bg-[#fbfbfa] px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
-      <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
-        <div className="overflow-hidden rounded-lg border-2 border-[#d89c34] bg-[#075f42] shadow-[0_22px_60px_rgba(7,95,66,0.16)]">
-          <div className="relative aspect-[1.05] min-h-[320px]">
-            <Image
-              src="/pure-path-hero.png"
-              alt="Pilgrims gathered near the Kaaba in Makkah"
-              fill
-              sizes="(max-width: 1024px) 90vw, 38vw"
-              className="object-cover object-center"
-            />
-            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#075f42]/10 to-[#075f42]/75" />
-          </div>
-        </div>
+// function OverviewSection() {
+//   return (
+//     <section className="bg-[#fbfbfa] px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
+//       <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+//         <div className="overflow-hidden rounded-lg border-2 border-[#d89c34] bg-[#075f42] shadow-[0_22px_60px_rgba(7,95,66,0.16)]">
+//           <div className="relative aspect-[1.05] min-h-[320px]">
+//             <Image
+//               src="/pure-path-hero.png"
+//               alt="Pilgrims gathered near the Kaaba in Makkah"
+//               fill
+//               sizes="(max-width: 1024px) 90vw, 38vw"
+//               className="object-cover object-center"
+//             />
+//             <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#075f42]/10 to-[#075f42]/75" />
+//           </div>
+//         </div>
 
-        <div>
-          <p className="text-sm font-bold uppercase tracking-[0.14em] text-[#075f42]">
-            Guided Journey
-          </p>
-          <h2 className="mt-4 max-w-3xl font-serif text-4xl leading-tight text-[#202020] sm:text-5xl">
-            Know where you are going before each sacred step
-          </h2>
-          <p className="mt-6 max-w-3xl text-base leading-7 text-[#40505a] sm:text-lg">
-            Pure Path prepares pilgrims with simple briefings, route awareness,
-            and group coordination for the major places connected with Hajj,
-            Umrah, and Madinah visits.
-          </p>
+//         <div>
+//           <p className="text-sm font-bold uppercase tracking-[0.14em] text-[#075f42]">
+//             Guided Journey
+//           </p>
+//           <h2 className="mt-4 max-w-3xl font-serif text-4xl leading-tight text-[#202020] sm:text-5xl">
+//             Know where you are going before each sacred step
+//           </h2>
+//           <p className="mt-6 max-w-3xl text-base leading-7 text-[#40505a] sm:text-lg">
+//             Pure Path prepares pilgrims with simple briefings, route awareness,
+//             and group coordination for the major places connected with Hajj,
+//             Umrah, and Madinah visits.
+//           </p>
 
-          <div className="mt-8 grid gap-4 sm:grid-cols-3">
-            {["Route clarity", "Ritual timing", "Group support"].map((item) => (
-              <div
-                key={item}
-                className="rounded-lg border border-[#d9e3df] bg-white p-4 text-sm font-bold text-[#075f42] shadow-sm"
-              >
-                {item}
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
+//           <div className="mt-8 grid gap-4 sm:grid-cols-3">
+//             {["Route clarity", "Ritual timing", "Group support"].map((item) => (
+//               <div
+//                 key={item}
+//                 className="rounded-lg border border-[#d9e3df] bg-white p-4 text-sm font-bold text-[#075f42] shadow-sm"
+//               >
+//                 {item}
+//               </div>
+//             ))}
+//           </div>
+//         </div>
+//       </div>
+//     </section>
+//   );
+// }
 
 function PlacesSection({
   eyebrow,

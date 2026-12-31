@@ -18,9 +18,9 @@ const steps = [
 ];
 
 const quickStarts = [
-  "10-day Umrah for 4 people",
+  "10-day Umrah for 4 people with Cost Asstimation",
   "Budget Hajj package for a couple",
-  "Senior-friendly Umrah near Haram",
+  "Umrah Package for Senior Citizens",
 ];
 
 export function CustomPackageChat() {
@@ -71,7 +71,7 @@ export function CustomPackageChat() {
             Custom Package
           </p>
           <h2 className="mt-3 font-serif text-3xl leading-tight sm:text-4xl">
-            Design your own journey with AI
+            Design your own journey with Pure Path 
           </h2>
           <p className="mt-4 leading-7 text-white/80">
             Not seeing the right fit? Chat with Pure Path Assist and get a

@@ -44,25 +44,20 @@ const values: Value[] = [
 
 const team: TeamMember[] = [
   {
-    name: "Abdul Razak",
+    name: "Ayynoor Saeed",
     role: "Pure Path Founder",
     imagePosition: "18% 25%",
   },
   {
-    name: "Ahmad Faris",
-    role: "Program Manager",
+    name: "Saad Jamshed",
+    role: "Pure Path Founder",
     imagePosition: "52% 20%",
   },
   {
-    name: "Fahim Zain",
-    role: "Travel Coordinator",
+    name: "Haseeb Iqbal",
+    role: "Pure Path Founder",
     imagePosition: "46% 82%",
-  },
-  {
-    name: "Salman Firdaus",
-    role: "Customer Support",
-    imagePosition: "88% 40%",
-  },
+  }
 ];
 
 export const metadata: Metadata = {
@@ -181,7 +176,7 @@ function ValueRow({ value }: { value: Value }) {
 function TeamSection() {
   return (
     <section className="bg-[#fbfbfa] px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12">
-      <div className="mx-auto max-w-7xl">
+      <div className="mx-auto max-w-7x1">
         <OrnamentalDivider />
 
         <div className="mx-auto mt-16 max-w-3xl text-center">
@@ -197,7 +192,7 @@ function TeamSection() {
           </p>
         </div>
 
-        <div className="mx-auto mt-12 grid max-w-5xl gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mx-auto mt-12 grid max-w-5xl gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {team.map((member) => (
             <TeamCard key={member.name} member={member} />
           ))}

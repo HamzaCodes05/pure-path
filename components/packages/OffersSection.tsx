@@ -7,7 +7,7 @@ export function OffersSection({ offers }: { offers: OfferItem[] }) {
   return (
     <section id="offers" className="scroll-mt-24 bg-white">
       <div className="mx-auto grid max-w-5xl gap-10 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-[0.95fr_1.45fr] lg:items-center lg:px-0">
-        <div>
+        {/* <div>
           <p className="text-sm font-bold uppercase text-[#075f42]">
             Special Savings
           </p>
@@ -26,13 +26,13 @@ export function OffersSection({ offers }: { offers: OfferItem[] }) {
             View All Offers
             <span aria-hidden="true">-&gt;</span>
           </Link>
-        </div>
+        </div> */}
 
-        <div className="grid gap-4 sm:grid-cols-2">
+        {/* <div className="grid gap-4 sm:grid-cols-2">
           {offers.map((offer) => (
             <OfferCard key={offer.title} offer={offer} />
           ))}
-        </div>
+        </div> */}
       </div>
     </section>
   );

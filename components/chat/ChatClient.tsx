@@ -20,14 +20,17 @@ const starterMessages: ChatMessage[] = [
     id: "welcome",
     role: "assistant",
     content:
-      "Assalamu alaikum. I can help with Pure Path Hajj and Umrah packages, documents, hotels, flights, restaurants, and travel support.",
+      "Assalamu alaikum. I can help with Pure Path Hajj and Umrah guidence, documents information, hotels, flights, restaurants information and travel support.",
   },
 ];
 
 const promptChips = [
   "What documents do I need for Umrah?",
-  "Compare Hajj and Umrah packages",
-  "Do you help with hotels near Haram?",
+  "Basic Dua's and Ritual Guidence",
+  "Do you help with hotels near Haram in Makkah?",
+  "Do you help with hotels near Haram in Madinah?",
+  "Can youTell me about the travelling in Makkah and Madinah?"
+
 ];
 
 function createId() {
@@ -213,7 +216,7 @@ export function ChatClient() {
                 onKeyDown={handleKeyDown}
                 maxLength={1200}
                 rows={3}
-                placeholder="Ask about Pure Path packages, documents, hotels, flights..."
+                placeholder="Ask from Pure Path about anything related to Hajj And Umrah."
                 className="min-h-24 flex-1 resize-none rounded-lg border border-[#cfdcd6] bg-[#fbfbfa] px-4 py-3 text-base text-[#17211f] outline-none transition placeholder:text-[#728079] focus:border-[#075f42] focus:ring-4 focus:ring-[#075f42]/15"
               />
               <button

@@ -4,6 +4,7 @@ type DocumentsProps = {
 
 const Documents = ({ showHeading = true }: DocumentsProps) => {
   return (
+    <>
     <div className="mt-12 rounded-3xl border border-gray-200 bg-white p-8 shadow-sm">
       {showHeading ? (
         <h3 className="font-serif text-3xl text-[#075f42]">
@@ -42,8 +43,32 @@ const Documents = ({ showHeading = true }: DocumentsProps) => {
             <li>Proof of payment</li>
           </ul>
         </div>
+
+      </div>
+      <div className="mt-10 list-disc space-y-3 pl-5 text-[#40505a] text-center p-5">
+        <h1 className="head1">For More Info Related to the Documents of Umrah and Hajj<br></br>
+        Please Visit the Official Websites.</h1>
+        <a
+            href="https://www.mora.gov.pk/"
+            className=" anchor mt-8 inline-flex min-h-14 items-center justify-center rounded-full bg-[#075f42] px-8 text-lg font-semibold text-white shadow-sm transition hover:bg-[#d89c34] hover:text-[#17211f] focus:outline-none focus:ring-4 focus:ring-[#075f42]/25"
+          >
+            Pakistan Ministry of 
+            Religious Affairs 
+            & Interfaith Harmony
+          </a>
+
+          <a
+            href="https://haj.gov.sa/"
+            className="anchor mt-8 inline-flex min-h-14 items-center justify-center rounded-full bg-[#075f42] px-8 text-lg font-semibold text-white shadow-sm transition hover:bg-[#d89c34] hover:text-[#17211f] focus:outline-none focus:ring-4 focus:ring-[#075f42]/25"
+          >
+            Saudi Ministry of Hajj 
+             and Umrah
+          </a>
       </div>
     </div>
+</>
+
+
   );
 };
 

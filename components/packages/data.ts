@@ -33,7 +33,7 @@ export const pilgrimagePackages: PackageItem[] = [
       "Medina Zaman Cuisine",
       "Sightseeing & Economy Class",
     ],
-    price: "$1,300",
+    price: "PKR 380,000",
     imageSrc: "/why-choose-us.png",
     imageAlt: "Pilgrims gathered inside a mosque",
     imagePosition: "center",
@@ -50,7 +50,7 @@ export const pilgrimagePackages: PackageItem[] = [
       "International Halal Menu",
       "Jeddah to Economy Class",
     ],
-    price: "$1,500",
+    price: "PKR 420,000",
     imageSrc: "/pure-path-hero.png",
     imageAlt: "Mosque minaret rising above the holy city",
     imagePosition: "center 36%",
@@ -67,7 +67,7 @@ export const pilgrimagePackages: PackageItem[] = [
       "Premium Asian Dining",
       "Private transfers on arrival",
     ],
-    price: "$1,800",
+    price: "PKR 504,000",
     imageSrc: "/about-kaaba.png",
     imageAlt: "Grand mosque courtyard prepared for pilgrims",
     imagePosition: "center",
@@ -84,7 +84,7 @@ export const pilgrimagePackages: PackageItem[] = [
       "Traditional Meal Menu",
       "Jeddah to Economy Class",
     ],
-    price: "$8,000",
+    price: "PKR 588,000",
     imageSrc: "/about-kaaba.png",
     imageAlt: "Pilgrims gathered around the Kaaba",
     imagePosition: "center 42%",
@@ -101,7 +101,7 @@ export const pilgrimagePackages: PackageItem[] = [
       "Balance Asian Cuisine",
       "Jeddah to Economy Class",
     ],
-    price: "$9,500",
+    price: "PKR 700,000",
     imageSrc: "/pure-path-hero.png",
     imageAlt: "Kaaba and mosque architecture at golden hour",
     imagePosition: "center bottom",
@@ -118,7 +118,7 @@ export const pilgrimagePackages: PackageItem[] = [
       "Premium Meal Dining",
       "Personalized hajj service desk",
     ],
-    price: "$11,600",
+    price: "PKR 784,000",
     imageSrc: "/why-choose-us.png",
     imageAlt: "Pilgrims resting in a peaceful mosque interior",
     imagePosition: "center 30%",
@@ -126,22 +126,22 @@ export const pilgrimagePackages: PackageItem[] = [
 ];
 
 export const sacredOffers: OfferItem[] = [
-  {
-    title: "Early Umrah Saver",
-    discount: "Up To 25% Off",
-    description:
-      "Book early and enjoy reduced pricing with complete pilgrimage services included.",
-    imageSrc: "/pure-path-hero.png",
-    imageAlt: "Sunset view of a mosque courtyard",
-    imagePosition: "center 38%",
-  },
-  {
-    title: "Family Booking Deal",
-    discount: "Up To 40% Off",
-    description:
-      "Reserve family travel together with arranged stays, transfers, and guided support.",
-    imageSrc: "/why-choose-us.png",
-    imageAlt: "Decorated mosque interior prepared for worshippers",
-    imagePosition: "center 34%",
-  },
+  // {
+  //   title: "Early Umrah Saver",
+  //   discount: "Up To 25% Off",
+  //   description:
+  //     "Book early and enjoy reduced pricing with complete pilgrimage services included.",
+  //   imageSrc: "/pure-path-hero.png",
+  //   imageAlt: "Sunset view of a mosque courtyard",
+  //   imagePosition: "center 38%",
+  // },
+  // {
+  //   title: "Family Booking Deal",
+  //   discount: "Up To 40% Off",
+  //   description:
+  //     "Reserve family travel together with arranged stays, transfers, and guided support.",
+  //   imageSrc: "/why-choose-us.png",
+  //   imageAlt: "Decorated mosque interior prepared for worshippers",
+  //   imagePosition: "center 34%",
+  // },
 ];

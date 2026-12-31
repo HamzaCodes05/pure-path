@@ -34,9 +34,9 @@ export function DistanceFilter({ value }: { value?: number }) {
           className="rounded-lg border border-[#d9e3df] bg-white px-3 py-2 text-sm font-semibold text-[#17211f]"
         >
           <option value="">Any distance</option>
-          {DISTANCE_FILTER_OPTIONS.map((meters) => (
-            <option key={meters} value={meters}>
-              Within {meters} m
+          {DISTANCE_FILTER_OPTIONS.map((kilometers) => (
+            <option key={kilometers} value={kilometers}>
+              Within {kilometers} m
             </option>
           ))}
         </select>

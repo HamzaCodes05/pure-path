@@ -22,7 +22,7 @@ export function PackagesHero() {
         <h1 className="font-serif text-5xl leading-tight text-[#202020] sm:text-6xl">
           Packages
         </h1>
-        <p className="mt-4 max-w-2xl text-base leading-7 text-[#40505a] sm:text-lg">
+        <p className="mt-0 max-w-2xl text-base leading-7 text-[#40505a] sm:text-lg">
           Discover flexible Hajj and Umrah packages tailored to your needs.
           Pure Path supports every step of your pilgrimage with care and expertise.
         </p>
